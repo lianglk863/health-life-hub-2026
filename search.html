@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索结果 - 健康生活家</title>
+    <meta name="description" content="搜索健康生活知识">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        header { background: linear-gradient(135deg, #4CAF50, #45a049); color: white; padding: 1rem 0; }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: bold; }
+        .logo a { color: white; text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a { color: white; text-decoration: none; font-weight: 500; }
+        .search-box { display: flex; gap: 0.5rem; }
+        .search-box input { padding: 0.5rem 1rem; border: none; border-radius: 20px; width: 300px; }
+        .search-box button { padding: 0.5rem 1rem; border: none; border-radius: 20px; background: white; color: #4CAF50; cursor: pointer; font-weight: bold; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .page-title { font-size: 2rem; margin-bottom: 2rem; color: #333; }
+        .results-info { background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .result-item { background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .result-item h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .result-item h3 a { color: #333; text-decoration: none; }
+        .result-item h3 a:hover { color: #4CAF50; }
+        .result-item p { color: #666; }
+        .no-results { text-align: center; padding: 3rem; background: white; border-radius: 8px; }
+        footer { background: #333; color: white; padding: 3rem 2rem 1rem; margin-top: 4rem; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+        .footer-col h3 { margin-bottom: 1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col a { color: #ccc; text-decoration: none; }
+        .footer-bottom { text-align: center; padding: 2rem 0 0; margin-top: 2rem; border-top: 1px solid #555; color: #ccc; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo"><a href="/">🌿 健康生活家</a></div>
+            <nav>
+                <ul>
+                    <li><a href="/">首页</a></li>
+                    <li><a href="/about.html">关于</a></li>
+                    <li><a href="/contact.html">联系</a></li>
+                </ul>
+            </nav>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索健康知识..." value="">
+                <button onclick="performSearch()">搜索</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1 class="page-title">搜索结果</h1>
+        
+        <div class="results-info" id="resultsInfo">
+            正在搜索...
+        </div>
+        
+        <div id="searchResults">
+            <!-- 搜索结果会动态插入这里 -->
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="/about.html">关于健康生活家</a></li>
+                    <li><a href="/contact.html">联系我们</a></li>
+                    <li><a href="/privacy.html">隐私政策</a></li>
+                    <li><a href="/disclaimer.html">免责声明</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 健康生活家. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // 获取 URL 参数中的搜索词
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchQuery = urlParams.get('q');
+        
+        // 填充搜索框
+        document.getElementById('searchInput').value = searchQuery;
+        
+        // 模拟搜索结果（实际应用中，这里应该调用后端API或搜索索引）
+        const allContent = [
+            { title: '2026年科学饮食指南：如何吃出健康', url: '/articles/healthy-diet.html', type: 'article' },
+            { title: '新手健身计划：从零开始练出好身材', url: '/articles/fitness-plan.html', type: 'article' },
+            { title: '冥想入门：5分钟缓解压力', url: '/articles/meditation.html', type: 'article' },
+            { title: '改善睡眠质量的10个科学方法', url: '/articles/sleep-tips.html', type: 'article' },
+            { title: '每天喝多少水？科学饮水指南', url: '/articles/hydration.html', type: 'article' },
+            { title: '健康晨间习惯：开启活力一天', url: '/articles/morning-routine.html', type: 'article' }
+        ];
+        
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if (query) {
+                window.location.href = '/search?q=' + encodeURIComponent(query);
+            }
+        }
+        
+        // 执行搜索
+        if (searchQuery) {
+            const results = allContent.filter(item => 
+                item.title.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+            
+            const resultsInfo = document.getElementById('resultsInfo');
+            const searchResults = document.getElementById('searchResults');
+            
+            resultsInfo.innerHTML = `找到 <strong>${results.length}</strong> 个与 "<strong>${searchQuery}</strong>" 相关的结果`;
+            
+            if (results.length > 0) {
+                let resultsHTML = '';
+                results.forEach(result => {
+                    resultsHTML += `
+                        <div class="result-item">
+                            <h3><a href="${result.url}">${result.title}</a></h3>
+                            <p>类型：${result.type === 'article' ? '文章' : '页面'}</p>
+                        </div>
+                    `;
+                });
+                searchResults.innerHTML = resultsHTML;
+            } else {
+                searchResults.innerHTML = `
+                    <div class="no-results">
+                        <h3>未找到相关结果</h3>
+                        <p>请尝试其他关键词搜索</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // 允许按回车搜索
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+    </script>
+</body>
+</html>
